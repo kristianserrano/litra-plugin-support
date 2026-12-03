@@ -39,7 +39,7 @@ body:
     id: use-case
     attributes:
       label: Use Case
-      description: Describe how you would use this feature in your games or workflows.
+      description: Describe how you would use this feature with your lights.
       placeholder: Explain the use case for this feature...
     validations:
       required: false
