@@ -1,99 +1,141 @@
 name: Bug Report
-description: Report a bug or issue with the Litra plugin
+description: Report something in the Litra plugin that doesn't work the way it should
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report a bug! Please fill out the information below to help us understand and resolve the issue.
+        Thanks for reporting a bug. The details below help find the cause.
 
   - type: textarea
     id: description
     attributes:
-      label: Bug Description
-      description: A clear and concise description of the bug.
-      placeholder: Describe the bug here...
+      label: What happened
+      description: Describe the problem.
+      placeholder: For example, turning the Brightness dial doesn't change my Beam LX.
     validations:
       required: true
 
   - type: textarea
     id: steps
     attributes:
-      label: Steps to Reproduce
-      description: Steps to reproduce the behavior.
+      label: Steps to reproduce
+      description: What you did, step by step, before the problem happened.
       placeholder: |
-        1. Go to '...'
-        2. Click on '...'
-        3. Scroll down to '...'
-        4. See error
+        1. Open the Litra folder
+        2. Select a sync group
+        3. ...
     validations:
       required: true
 
   - type: textarea
     id: expected
     attributes:
-      label: Expected Behavior
-      description: A clear and concise description of what you expected to happen.
-      placeholder: What did you expect to happen?
-    validations:
-      required: true
-
-  - type: textarea
-    id: actual
-    attributes:
-      label: Actual Behavior
-      description: A clear and concise description of what actually happened.
-      placeholder: What actually happened?
+      label: What you expected
+      description: What should have happened instead.
     validations:
       required: true
 
   - type: input
-    id: version
+    id: plugin-version
     attributes:
-      label: Plugin Version
-      description: What version of the Litra plugin are you using?
-      placeholder: e.g., 1.0.0
-    validations:
-      required: true
-
-  - type: input
-    id: foundry-version
-    attributes:
-      label: Foundry VTT Version
-      description: What version of Foundry VTT are you using?
-      placeholder: e.g., 11.315
+      label: Plugin version
+      description: Shown for the Litra plugin in Logi Options+.
+      placeholder: e.g., 1.26.1
     validations:
       required: true
 
   - type: dropdown
-    id: browser
+    id: os
     attributes:
-      label: Browser
-      description: What browser are you using?
+      label: Operating system
       options:
-        - Chrome
-        - Firefox
-        - Safari
-        - Edge
-        - Other
+        - Windows
+        - macOS
+    validations:
+      required: true
+
+  - type: input
+    id: os-version
+    attributes:
+      label: Operating system version
+      placeholder: e.g., Windows 11 24H2, macOS 26.1
+    validations:
+      required: false
+
+  - type: input
+    id: options-version
+    attributes:
+      label: Logi Options+ version
+      placeholder: e.g., 1.90
+    validations:
+      required: false
+
+  - type: dropdown
+    id: lights
+    attributes:
+      label: Lights involved
+      multiple: true
+      options:
+        - Litra Glow
+        - Litra Beam
+        - Litra Beam LX
+    validations:
+      required: true
+
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How the lights are connected
+      multiple: true
+      options:
+        - USB
+        - Bluetooth
+    validations:
+      required: true
+
+  - type: dropdown
+    id: controller
+    attributes:
+      label: Where you use the plugin's actions
+      multiple: true
+      options:
+        - MX Creative Console (Keypad)
+        - MX Creative Console (Dialpad)
+        - Actions Ring
+        - Other device
+    validations:
+      required: false
+
+  - type: dropdown
+    id: ghub
+    attributes:
+      label: Is Logitech G HUB running?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
     validations:
       required: false
 
   - type: textarea
     id: logs
     attributes:
-      label: Console Logs
-      description: Please paste any relevant console error logs here.
-      placeholder: Paste console logs here...
-      render: shell
+      label: Plugin log
+      description: |
+        Paste the relevant part of the plugin log, or attach the whole file.
+        macOS: ~/Library/Application Support/Logi/LogiPluginService/Logs/plugin_logs/Litra.log
+        Windows: %LOCALAPPDATA%\Logi\LogiPluginService\Logs\plugin_logs\Litra.log
+        The log can include your lights' names and serial numbers. Remove anything you don't want to share.
+      render: text
     validations:
       required: false
 
   - type: textarea
     id: additional
     attributes:
-      label: Additional Context
-      description: Add any other context, screenshots, or information about the problem here.
+      label: Anything else
+      description: Screenshots, sync group setup, or anything else that might matter.
     validations:
       required: false
